@@ -1,0 +1,25 @@
+{
+  "name": "ExLink · 抖音视频",
+  "tigger": [
+    "douyin\\.com/(?:share/)?video/(\\d+)"
+  ],
+  "check": "com.ss.android.ugc.aweme",
+  "type": "url",
+  "requireExtract": {
+    "pattern": "douyin\\.com/(?:share/)?video/(\\d+)",
+    "flags": ""
+  },
+  "Custom_variable": [
+    {
+      "name": "group1",
+      "pattern": "douyin\\.com/(?:share/)?video/(\\d+)",
+      "text": "link",
+      "index": 1
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "snssdk1128://aweme/detail/【group1】"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ExLink · 迅雷云盘",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*pan\\.xunlei\\.com(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "type": "pkg",
+  "pkg": "com.xunlei.downloadprovider"
+}

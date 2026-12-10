@@ -1,0 +1,8 @@
+{
+  "name": "ExLink · 迅雷磁力",
+  "tigger": [
+    "^magnet:"
+  ],
+  "type": "pkg",
+  "pkg": "com.xunlei.downloadprovider"
+}

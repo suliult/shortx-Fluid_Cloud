@@ -1,0 +1,20 @@
+{
+  "name": "ExLink · 美团外卖",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*waimai\\.meituan\\.com(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "check": "com.sankuai.meituan.takeoutnew",
+  "type": "url",
+  "Custom_variable": [
+    {
+      "name": "query",
+      "action": "uriQuery",
+      "text": "link"
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "meituanwaimai://waimai.meituan.com/menu?【query】"
+    }
+  ]
+}

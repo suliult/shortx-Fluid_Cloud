@@ -1,0 +1,29 @@
+{
+  "name": "ExLink · 菜鸟查件（严格）",
+  "tigger": [
+    "\\b(?:(?:ANEKY|BTWYL|ZTOKY|YDKY|CNSD|SXJD|YMDD|KYSY|XFEX|JTSD|JTO|JDB|JDC|JDD|JDG|HTKY|DPK|DPL|ZJS|YTO|EMS|DBL|ZTO|STO|SF|YD|JT|JD|FW|US|TT|PA|PB|YT|ZT|NH)\\d{9,20}|(?:50\\d{11}|7\\d{12,13}|43\\d{13}|46\\d{13}|79\\d{13}|777\\d{12}|77203\\d{10}|7353\\d{10}|43415\\d{10}|31250\\d{10}|268\\d{9}|368\\d{9}|58\\d{10}|98\\d{11}))\\b"
+  ],
+  "source": "copy",
+  "title": "菜鸟查件（严格）",
+  "message": "处理已复制的文本",
+  "check": "com.cainiao.wireless",
+  "type": "url",
+  "requireExtract": {
+    "pattern": "\\b((?:(?:ANEKY|BTWYL|ZTOKY|YDKY|CNSD|SXJD|YMDD|KYSY|XFEX|JTSD|JTO|JDB|JDC|JDD|JDG|HTKY|DPK|DPL|ZJS|YTO|EMS|DBL|ZTO|STO|SF|YD|JT|JD|FW|US|TT|PA|PB|YT|ZT|NH)\\d{9,20}|(?:50\\d{11}|7\\d{12,13}|43\\d{13}|46\\d{13}|79\\d{13}|777\\d{12}|77203\\d{10}|7353\\d{10}|43415\\d{10}|31250\\d{10}|268\\d{9}|368\\d{9}|58\\d{10}|98\\d{11})))\\b",
+    "flags": "i"
+  },
+  "Custom_variable": [
+    {
+      "name": "group1",
+      "pattern": "\\b((?:(?:ANEKY|BTWYL|ZTOKY|YDKY|CNSD|SXJD|YMDD|KYSY|XFEX|JTSD|JTO|JDB|JDC|JDD|JDG|HTKY|DPK|DPL|ZJS|YTO|EMS|DBL|ZTO|STO|SF|YD|JT|JD|FW|US|TT|PA|PB|YT|ZT|NH)\\d{9,20}|(?:50\\d{11}|7\\d{12,13}|43\\d{13}|46\\d{13}|79\\d{13}|777\\d{12}|77203\\d{10}|7353\\d{10}|43415\\d{10}|31250\\d{10}|268\\d{9}|368\\d{9}|58\\d{10}|98\\d{11})))\\b",
+      "text": "input",
+      "index": 1,
+      "flags": "i"
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "cainiao://router?__linkOptions__=guoguo%3A%2F%2Fgo%2Flogistic%3FmailNo%3D【group1】"
+    }
+  ]
+}

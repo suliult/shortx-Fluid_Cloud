@@ -1,0 +1,20 @@
+{
+  "name": "ExLink · 123云盘",
+  "tigger": [
+    ".*(\\.mshare\\.123pan\\.cn|\\.share\\.123pan\\.cn|123864\\.com|123865\\.com).*"
+  ],
+  "check": "com.mfcloudcalculate.networkdisk",
+  "type": "intent",
+  "Custom_variable": [
+    {
+      "name": "shareText",
+      "action": "uriEncode",
+      "text": "link"
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "intent:#Intent;action=android.intent.action.SEND;type=text/plain;S.android.intent.extra.TEXT=【shareText】;end"
+    }
+  ]
+}

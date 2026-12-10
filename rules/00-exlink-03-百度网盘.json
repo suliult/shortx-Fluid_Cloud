@@ -1,0 +1,39 @@
+{
+  "name": "ExLink · 百度网盘",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*pan\\.baidu\\.com(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "check": "com.baidu.netdisk",
+  "type": "url",
+  "requireExtract": {
+    "pattern": "https:\\/\\/pan\\.baidu\\.com\\/s\\/1([a-zA-Z0-9_-]+)(?:\\?([a-zA-Z0-9=]+))?",
+    "flags": ""
+  },
+  "Custom_variable": [
+    {
+      "name": "group1",
+      "pattern": "https:\\/\\/pan\\.baidu\\.com\\/s\\/1([a-zA-Z0-9_-]+)(?:\\?([a-zA-Z0-9=]+))?",
+      "text": "link",
+      "index": 1
+    },
+    {
+      "name": "group2",
+      "pattern": "https:\\/\\/pan\\.baidu\\.com\\/s\\/1([a-zA-Z0-9_-]+)(?:\\?([a-zA-Z0-9=]+))?",
+      "text": "link",
+      "index": 2
+    }
+  ],
+  "rule": [
+    {
+      "condition": [
+        {
+          "condition_type": "withcode"
+        }
+      ],
+      "rule_text": "bdnetdisk://n/action.SHARE_LINK?m_n_v=8.3.0&origin=2&channelName=other&userType=&source=1028536z_1028892a&channelType=wap&behavior=save_view&isSaved=no&hasPanCode=no&surl=【group1】&pwd=【code】"
+    },
+    {
+      "rule_text": "bdnetdisk://n/action.SHARE_LINK?m_n_v=8.3.0&origin=2&channelName=other&userType=&source=1028536z_1028892a&channelType=wap&behavior=save_view&isSaved=no&hasPanCode=no&surl=【group1】&【group2】"
+    }
+  ]
+}

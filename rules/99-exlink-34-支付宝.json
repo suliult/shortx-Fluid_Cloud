@@ -1,0 +1,8 @@
+{
+  "name": "ExLink · 支付宝",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*alipay\\.com(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "type": "pkg",
+  "pkg": "com.eg.android.AlipayGphone"
+}

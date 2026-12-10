@@ -1,0 +1,25 @@
+{
+  "name": "ExLink · B站直播",
+  "tigger": [
+    "live\\.bilibili\\.com/(?:h5/)?(\\d+)"
+  ],
+  "check": "tv.danmaku.bili",
+  "type": "url",
+  "requireExtract": {
+    "pattern": "live\\.bilibili\\.com/(?:h5/)?(\\d+)",
+    "flags": ""
+  },
+  "Custom_variable": [
+    {
+      "name": "group1",
+      "pattern": "live\\.bilibili\\.com/(?:h5/)?(\\d+)",
+      "text": "link",
+      "index": 1
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "bilibili://live/【group1】"
+    }
+  ]
+}

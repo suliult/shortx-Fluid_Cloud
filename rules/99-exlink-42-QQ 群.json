@@ -1,0 +1,9 @@
+{
+  "name": "ExLink · QQ 群",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*qun\\.qq\\.com(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "source": "click",
+  "type": "pkg",
+  "pkg": "com.tencent.mobileqq"
+}

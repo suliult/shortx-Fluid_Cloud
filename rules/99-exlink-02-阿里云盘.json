@@ -1,0 +1,9 @@
+{
+  "name": "ExLink · 阿里云盘",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*aliyundrive\\.com(?::\\d+)?(?:[/?#]|$)",
+    "^https?://(?:[A-Za-z0-9-]+\\.)*alipan\\.com(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "type": "pkg",
+  "pkg": "com.alicloud.databox"
+}

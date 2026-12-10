@@ -1,0 +1,8 @@
+{
+  "name": "ExLink · B站国际版",
+  "tigger": [
+    "bilibili\\.tv"
+  ],
+  "type": "pkg",
+  "pkg": "com.bilibili.app.in"
+}

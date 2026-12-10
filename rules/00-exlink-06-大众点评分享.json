@@ -1,0 +1,37 @@
+{
+  "name": "ExLink · 大众点评分享",
+  "tigger": [
+    "m\\.dianping\\.com/shopshare"
+  ],
+  "check": "com.dianping.v1",
+  "type": "url",
+  "requireExtract": {
+    "pattern": "^https?:\\/\\/m\\.dianping\\.com\\/shopshare\\/([a-zA-Z0-9]+)\\?msource=([^&]+)&utm_source=([^&]+).*",
+    "flags": ""
+  },
+  "Custom_variable": [
+    {
+      "name": "group1",
+      "pattern": "^https?:\\/\\/m\\.dianping\\.com\\/shopshare\\/([a-zA-Z0-9]+)\\?msource=([^&]+)&utm_source=([^&]+).*",
+      "text": "link",
+      "index": 1
+    },
+    {
+      "name": "group2",
+      "pattern": "^https?:\\/\\/m\\.dianping\\.com\\/shopshare\\/([a-zA-Z0-9]+)\\?msource=([^&]+)&utm_source=([^&]+).*",
+      "text": "link",
+      "index": 2
+    },
+    {
+      "name": "group3",
+      "pattern": "^https?:\\/\\/m\\.dianping\\.com\\/shopshare\\/([a-zA-Z0-9]+)\\?msource=([^&]+)&utm_source=([^&]+).*",
+      "text": "link",
+      "index": 3
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "dianping://shopinfo?shopuuid=【group1】&utm=%3A【group2】--【group3】%3Adp210008--b_dianping_nova_ntwskjn6_mc%3Am%3Aisdenglu_false%3A_1_3_0-beta_21"
+    }
+  ]
+}

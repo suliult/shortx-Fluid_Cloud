@@ -1,0 +1,8 @@
+{
+  "name": "ExLink · 夸克浏览器",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*quark\\.cn(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "type": "pkg",
+  "pkg": "com.quark.browser"
+}

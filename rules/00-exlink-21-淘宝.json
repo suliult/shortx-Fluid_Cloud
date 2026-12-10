@@ -1,0 +1,20 @@
+{
+  "name": "ExLink · 淘宝",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*taobao\\.com(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "check": "com.taobao.taobao",
+  "type": "url",
+  "Custom_variable": [
+    {
+      "name": "url_enc",
+      "action": "urlEncode",
+      "text": "link"
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "taobao://m.taobao.com/tbopen/index.html?action=ali.open.nav&h5Url=【url_enc】"
+    }
+  ]
+}

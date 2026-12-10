@@ -1,0 +1,8 @@
+{
+  "name": "ExLink · 夸克网盘",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*quark\\.cn(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "type": "pkg",
+  "pkg": "com.quark.clouddrive"
+}

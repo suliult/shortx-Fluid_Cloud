@@ -1,0 +1,25 @@
+{
+  "name": "ExLink · B站动态",
+  "tigger": [
+    "bilibili\\.com/(?:opus|dynamic)/(\\d+)"
+  ],
+  "check": "tv.danmaku.bili",
+  "type": "url",
+  "requireExtract": {
+    "pattern": "bilibili\\.com/(?:opus|dynamic)/(\\d+)",
+    "flags": ""
+  },
+  "Custom_variable": [
+    {
+      "name": "group1",
+      "pattern": "bilibili\\.com/(?:opus|dynamic)/(\\d+)",
+      "text": "link",
+      "index": 1
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "bilibili://following/detail/【group1】"
+    }
+  ]
+}

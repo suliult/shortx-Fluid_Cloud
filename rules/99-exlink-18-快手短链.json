@@ -1,0 +1,8 @@
+{
+  "name": "ExLink · 快手短链",
+  "tigger": [
+    "v\\.kuaishou\\.com/[A-Za-z0-9]+"
+  ],
+  "type": "pkg",
+  "pkg": "com.smile.gifmaker"
+}

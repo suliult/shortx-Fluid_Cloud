@@ -1,0 +1,23 @@
+{
+  "name": "ExLink · 高德搜地址",
+  "tigger": [
+    "^(?=[\\s\\S]*[省市县区])(?=[\\s\\S]*(路|街|道|巷|弄|号|村|镇|小区|大厦|广场|中心))[\\s\\S]{6,80}$"
+  ],
+  "source": "copy",
+  "title": "高德搜地址",
+  "message": "处理已复制的文本",
+  "check": "com.autonavi.minimap",
+  "type": "url",
+  "Custom_variable": [
+    {
+      "name": "text_enc",
+      "action": "urlEncode",
+      "text": "input"
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "androidamap://poi?sourceApplication=ExLink&keywords=【text_enc】&dev=0"
+    }
+  ]
+}

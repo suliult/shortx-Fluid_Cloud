@@ -1,0 +1,30 @@
+{
+  "name": "ExLink · 光鸭云盘",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*guangyapan\\.com(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "check": "com.guangshanyun.pan",
+  "type": "url",
+  "requireExtract": {
+    "pattern": "/s/([^/?#]+)",
+    "flags": ""
+  },
+  "Custom_variable": [
+    {
+      "name": "group1",
+      "pattern": "/s/([^/?#]+)",
+      "text": "link",
+      "index": 1
+    },
+    {
+      "name": "query",
+      "action": "uriQuery",
+      "text": "link"
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "gyp://pan?scene=share_download&action=restore&shareId=【group1】&【query】"
+    }
+  ]
+}

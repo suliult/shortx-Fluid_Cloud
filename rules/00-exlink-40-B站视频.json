@@ -1,0 +1,25 @@
+{
+  "name": "ExLink · B站视频",
+  "tigger": [
+    "bilibili\\.com/video/(BV[0-9A-Za-z]+)"
+  ],
+  "check": "tv.danmaku.bili",
+  "type": "url",
+  "requireExtract": {
+    "pattern": "bilibili\\.com/video/(BV[0-9A-Za-z]+)",
+    "flags": ""
+  },
+  "Custom_variable": [
+    {
+      "name": "group1",
+      "pattern": "bilibili\\.com/video/(BV[0-9A-Za-z]+)",
+      "text": "link",
+      "index": 1
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "bilibili://video/【group1】"
+    }
+  ]
+}

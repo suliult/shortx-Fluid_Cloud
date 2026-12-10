@@ -1,0 +1,9 @@
+{
+  "name": "ExLink · 拼多多",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*yangkeduo\\.com(?::\\d+)?(?:[/?#]|$)",
+    "^https?://(?:[A-Za-z0-9-]+\\.)*pinduoduo\\.com(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "type": "pkg",
+  "pkg": "com.xunmeng.pinduoduo"
+}

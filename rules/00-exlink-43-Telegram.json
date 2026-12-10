@@ -1,0 +1,25 @@
+{
+  "name": "ExLink · Telegram",
+  "tigger": [
+    "t\\.me/(?:s/)?([A-Za-z0-9_]+)"
+  ],
+  "check": "org.telegram.messenger",
+  "type": "url",
+  "requireExtract": {
+    "pattern": "t\\.me/(?:s/)?([A-Za-z0-9_]+)",
+    "flags": ""
+  },
+  "Custom_variable": [
+    {
+      "name": "group1",
+      "pattern": "t\\.me/(?:s/)?([A-Za-z0-9_]+)",
+      "text": "link",
+      "index": 1
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "tg://resolve?domain=【group1】"
+    }
+  ]
+}

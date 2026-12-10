@@ -1,0 +1,21 @@
+{
+  "name": "ExLink · 京东",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*jd\\.com(?::\\d+)?(?:[/?#]|$)",
+    "^https?://(?:[A-Za-z0-9-]+\\.)*3\\.cn(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "check": "com.jingdong.app.mall",
+  "type": "url",
+  "Custom_variable": [
+    {
+      "name": "url_enc",
+      "action": "urlEncode",
+      "text": "link"
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "openapp.jdmobile://virtual?params=%7B%22category%22%3A%22jump%22%2C%22des%22%3A%22m%22%2C%22url%22%3A%22【url_enc】%22%7D"
+    }
+  ]
+}

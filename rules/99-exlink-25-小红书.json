@@ -1,0 +1,9 @@
+{
+  "name": "ExLink · 小红书",
+  "tigger": [
+    "www.xiaohongshu.com|xhslink\\.(cn|com)"
+  ],
+  "type": "pkg",
+  "pkg": "com.xingin.xhs",
+  "activityname": "com.xingin.xhs.routers.RouterPageActivity"
+}

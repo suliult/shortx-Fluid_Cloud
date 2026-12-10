@@ -1,0 +1,9 @@
+{
+  "name": "ExLink · 微博",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*weibo\\.com(?::\\d+)?(?:[/?#]|$)",
+    "^https?://(?:[A-Za-z0-9-]+\\.)*weibo\\.cn(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "type": "pkg",
+  "pkg": "com.sina.weibo"
+}

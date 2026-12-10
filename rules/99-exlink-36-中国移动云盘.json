@@ -1,0 +1,8 @@
+{
+  "name": "ExLink · 中国移动云盘",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*yun\\.139\\.com(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "type": "pkg",
+  "pkg": "com.chinamobile.mcloud"
+}

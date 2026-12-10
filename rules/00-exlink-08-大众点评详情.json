@@ -1,0 +1,43 @@
+{
+  "name": "ExLink · 大众点评详情",
+  "tigger": [
+    "m\\.dianping\\.com/feeddetail"
+  ],
+  "check": "com.dianping.v1",
+  "type": "url",
+  "requireExtract": {
+    "pattern": "^https?:\\/\\/m\\.dianping\\.com\\/feeddetail\\/(\\d+)\\?sceneType=[^&]+&bizType=(\\d+)&utm_source=([^&]+)&msource=([^&]+).*",
+    "flags": ""
+  },
+  "Custom_variable": [
+    {
+      "name": "group2",
+      "pattern": "^https?:\\/\\/m\\.dianping\\.com\\/feeddetail\\/(\\d+)\\?sceneType=[^&]+&bizType=(\\d+)&utm_source=([^&]+)&msource=([^&]+).*",
+      "text": "link",
+      "index": 2
+    },
+    {
+      "name": "group1",
+      "pattern": "^https?:\\/\\/m\\.dianping\\.com\\/feeddetail\\/(\\d+)\\?sceneType=[^&]+&bizType=(\\d+)&utm_source=([^&]+)&msource=([^&]+).*",
+      "text": "link",
+      "index": 1
+    },
+    {
+      "name": "group4",
+      "pattern": "^https?:\\/\\/m\\.dianping\\.com\\/feeddetail\\/(\\d+)\\?sceneType=[^&]+&bizType=(\\d+)&utm_source=([^&]+)&msource=([^&]+).*",
+      "text": "link",
+      "index": 4
+    },
+    {
+      "name": "group3",
+      "pattern": "^https?:\\/\\/m\\.dianping\\.com\\/feeddetail\\/(\\d+)\\?sceneType=[^&]+&bizType=(\\d+)&utm_source=([^&]+)&msource=([^&]+).*",
+      "text": "link",
+      "index": 3
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "dianping://feeddetail?type=【group2】&mainid=【group1】&styletype=1&utm=:【group4】--【group3】:c_dyx7aqwe--autoOpenApp:m::_1_4_0-beta_22&lch=:【group4】--【group3】:c_dyx7aqwe--autoOpenApp:m::19dab22dea5c8-0d4bb6b23bc8f78-b457352-4b170-19dab22dea5c8-1776692747306"
+    }
+  ]
+}

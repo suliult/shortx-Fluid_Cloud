@@ -1,0 +1,8 @@
+{
+  "name": "ExLink · 星海助手",
+  "tigger": [
+    ".*(pan\\.quark\\.cn|\\.mshare\\.123pan\\.cn|\\.share\\.123pan\\.cn|pan\\.xunlei\\.com|yun\\.139\\.com|123865\\.com|guangyapan\\.com).*"
+  ],
+  "type": "pkg",
+  "pkg": "com.stars.app"
+}

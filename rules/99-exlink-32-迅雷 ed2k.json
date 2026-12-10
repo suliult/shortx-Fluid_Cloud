@@ -1,0 +1,8 @@
+{
+  "name": "ExLink · 迅雷 ed2k",
+  "tigger": [
+    "^ed2k:"
+  ],
+  "type": "pkg",
+  "pkg": "com.xunlei.downloadprovider"
+}

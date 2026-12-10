@@ -1,0 +1,25 @@
+{
+  "name": "ExLink · 小红书笔记",
+  "tigger": [
+    "xiaohongshu\\.com/(?:explore|discovery/item)/([0-9a-zA-Z]+)"
+  ],
+  "check": "com.xingin.xhs",
+  "type": "url",
+  "requireExtract": {
+    "pattern": "xiaohongshu\\.com/(?:explore|discovery/item)/([0-9a-zA-Z]+)",
+    "flags": ""
+  },
+  "Custom_variable": [
+    {
+      "name": "group1",
+      "pattern": "xiaohongshu\\.com/(?:explore|discovery/item)/([0-9a-zA-Z]+)",
+      "text": "link",
+      "index": 1
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "xhsdiscover://item/【group1】"
+    }
+  ]
+}

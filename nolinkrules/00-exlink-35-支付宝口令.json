@@ -1,0 +1,17 @@
+{
+  "name": "ExLink · 支付宝口令",
+  "tigger": [
+    "^(?=[\\s\\S]*http:/\\s)(?=[\\s\\S]*(好友|转账|收款|红包|口令))[\\s\\S]{8,400}$",
+    "^(?=[\\s\\S]*支付宝)(?=[\\s\\S]*(口令|红包|好友|转账))[\\s\\S]{8,400}$"
+  ],
+  "source": "copy",
+  "title": "支付宝口令",
+  "message": "打开已复制口令的应用",
+  "check": "com.eg.android.AlipayGphone",
+  "type": "intent",
+  "rule": [
+    {
+      "rule_text": "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end"
+    }
+  ]
+}

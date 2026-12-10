@@ -1,0 +1,9 @@
+{
+  "name": "ExLink · 小米社区",
+  "tigger": [
+    "^https?://(?:[A-Za-z0-9-]+\\.)*s\\.xiaomi\\.cn(?::\\d+)?(?:[/?#]|$)",
+    "^https?://(?:[A-Za-z0-9-]+\\.)*vip\\.miui\\.com(?::\\d+)?(?:[/?#]|$)"
+  ],
+  "type": "pkg",
+  "pkg": "com.xiaomi.vipaccount"
+}

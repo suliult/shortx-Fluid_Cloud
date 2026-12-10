@@ -1,0 +1,8 @@
+{
+  "name": "ExLink · B站短链",
+  "tigger": [
+    "b23\\.tv/[A-Za-z0-9]+"
+  ],
+  "type": "pkg",
+  "pkg": "tv.danmaku.bili"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ExLink · 小红书短链",
+  "tigger": [
+    "xhslink\\.(?:cn|com)/[A-Za-z0-9]+"
+  ],
+  "check": "com.xingin.xhs",
+  "type": "url",
+  "Custom_variable": [
+    {
+      "name": "url_enc",
+      "action": "urlEncode",
+      "text": "link"
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "xhsdiscover://webview?url=【url_enc】"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "ExLink · 菜鸟查件（宽松）",
+  "tigger": [
+    "^\\s*\\d{12,15}\\s*$"
+  ],
+  "source": "copy",
+  "title": "菜鸟查件（宽松）",
+  "message": "处理已复制的文本",
+  "check": "com.cainiao.wireless",
+  "type": "url",
+  "requireExtract": {
+    "pattern": "(\\d{12,15})",
+    "flags": ""
+  },
+  "Custom_variable": [
+    {
+      "name": "group1",
+      "pattern": "(\\d{12,15})",
+      "text": "input",
+      "index": 1
+    }
+  ],
+  "rule": [
+    {
+      "rule_text": "cainiao://router?__linkOptions__=guoguo%3A%2F%2Fgo%2Flogistic%3FmailNo%3D【group1】"
+    }
+  ]
+}
