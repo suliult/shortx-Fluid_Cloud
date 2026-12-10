@@ -151,13 +151,13 @@
     "id": "A-d5104018-5dc3-4b1c-ba1c-3432c297bde2"
   }],
   "id": "SHARE-rule-f16e0393-f98a-4326-bdc0-2af204b70849",
-  "lastUpdateTime": "1796909647714",
+  "lastUpdateTime": "1796910166151",
   "createTime": "1723386652518",
   "author": {
     "name": "nyehueh"
   },
-  "title": "流体云组件 3.8（ExLink 规则版）",
-  "description": "流体云 3.8（ExLink 修订 6）。启用时可选 ColorOS 兼容模式，复制后点通知选择应用。点指令图标 → 执行动作可切换模式和编辑设置。\nhttps://github.com/suliult/shortx-Fluid_Cloud",
+  "title": "流体云组件 3.8.6（ExLink 规则版）",
+  "description": "流体云 3.8.6（ExLink 规则版）。启用时可选 ColorOS 兼容模式，复制后点通知选择应用。点指令图标 → 执行动作可切换模式和编辑设置。\nhttps://github.com/suliult/shortx-Fluid_Cloud",
   "isEnabled": true,
   "hook": {
     "actionsOnEnabled": [{

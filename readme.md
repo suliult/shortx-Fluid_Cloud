@@ -1,6 +1,6 @@
-# ShortX 流体云 · ExLink 规则版
+# ShortX 流体云 3.8.6 · ExLink 规则版
 
-下载 [ShortX-Fluid_Cloud-3.8net.txt](https://raw.githubusercontent.com/suliult/shortx-Fluid_Cloud/main/ShortX-Fluid_Cloud-3.8net.txt)，在 ShortX 中导入并启用。已有旧版时，先备份自定义规则并停用旧版。修订 6 启用时会先用 ShortX 内置列表询问界面模式，然后从 GitHub 同步规则。点指令顶部图标 →「执行动作」→「切换界面模式」可随时改选，不需要重新同步。
+下载 [流体云 3.8.6 规则文件](https://raw.githubusercontent.com/suliult/shortx-Fluid_Cloud/main/ShortX-Fluid_Cloud-3.8net.txt)，在 ShortX 中导入并启用。已有旧版时，先备份自定义规则并停用旧版。启用时，先在 ShortX 列表中选择界面模式，再从 GitHub 同步规则。点指令顶部图标 →「执行动作」→「切换界面模式」可随时改选，不需要重新同步。
 
 - **兼容模式（ColorOS 推荐）**：启用说明、同步提示、设置和打开方式都不使用流体云自绘浮窗。复制可处理的链接后，点「流体云 · 选择打开方式」通知，再选目标应用或复制链接；通过选中文本菜单触发时直接显示列表。收不到通知时先检查 ShortX 的通知权限。配置和规则可用内置文本框编辑 JSON。在启用时直接返回也会选择此模式。
 - **标准模式**：保留原有浮窗、手势和图形设置页。只有主动选择标准模式才会显示自绘界面。
