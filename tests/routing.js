@@ -4,7 +4,7 @@ var File = java.io.File, Files = java.nio.file.Files, cx = org.mozilla.javascrip
 var sep = '\n###------###\n';
 var rule = JSON.parse(readFile('ShortX-Fluid_Cloud-3.8net.txt', 'UTF-8').split(sep)[0]);
 var temp = Files.createTempDirectory('fluid-route-regression').toFile();
-var device = new File(temp, 'shortx-test'), coreFile = new File(device, 'data/Fluid_Cloud/core-exlink-v6.js');
+var device = new File(temp, 'shortx-test'), coreFile = new File(device, 'data/Fluid_Cloud/core-exlink-v7.js');
 var flag = new File(coreFile.getParentFile(), 'overlay-v5.enabled'); device.mkdirs();
 var corpus = {}, notice = rule.actions[1].IfActions[0];
 ['rules','nolinkrules'].forEach(function (dir) {
@@ -62,7 +62,7 @@ function init(choices, root, fixture, extraStub) {
     var src=deviceRoot(rule.hook.actionsOnEnabled[0].expression,root);
     var stubs='getnetconfig=function(k){rulesnum[k]=fixtureCorpus[k].length;return fixtureCorpus[k];};\n';
     // Raise at the first Android window handler. Compatibility mode must never reach it.
-    run(e,'var Handler=function(){throw Error("custom window reached");}; var Looper={getMainLooper:function(){return 0;}};');
+    run(e,'var Handler=function(){throw Error("custom window reached");}; var Looper={getMainLooper:function(){return {equals:function(){return false;}};},myLooper:function(){return null;}};');
     return String(run(e,stubs+(extraStub || '')+'\n'+src));
 }
 var platform=[
@@ -83,6 +83,7 @@ function route(opts, root) {
 }
 function clean(f){if(f.isDirectory()) Array.prototype.forEach.call(f.listFiles(),clean);f.delete();}
 load('tests/catalog.js');
+load('tests/windows.js');
 try {
     var ids=scope();ids.clipboardContent=clip;var key=String(run(ids,rule.ruleInstanceIdGenerator.expression));
     ok(/^fluid-cloud-[0-9a-f]+$/.test(key) && key===String(run(ids,rule.ruleInstanceIdGenerator.expression)),'private and stable instance ID');
@@ -90,7 +91,9 @@ try {
     var installedResult=init([0]);ok(installedResult.indexOf('写入成功:')===0 && coreFile.isFile() && !flag.exists(),'compatibility install without a window');
     try {init([1]);throw Error('no window');}catch(e){ok(String(e).indexOf('custom window reached')>=0 && flag.isFile(),'standard is opt-in before first window: '+e);}
     init([-1]);ok(!flag.exists(),'dismiss on enable defaults to compatibility');
-    var realCore=readFile(String(coreFile),'UTF-8');cx.compileString(realCore,'installed-v6.js',1,null);put(coreFile,platform+realCore);
+    var realCore=readFile(String(coreFile),'UTF-8');cx.compileString(realCore,'installed-v7.js',1,null);
+    checkStandardWindows(rule.hook.actionsOnEnabled[0].expression,realCore);
+    put(coreFile,platform+realCore);
     var wait=route({factTag:'剪切板',clipboardContent:clip});ok(wait.out.indexOf('待点通知：命中「ExLink · B站视频」')===0 && wait.attempts.length===0 && wait.picks.length===0,'notification before launch: '+wait.out);
     var e=scope();e.jsRet=wait.out;ok(run(e,rule.actions[1].If[0].expression),'notification condition');
     var opened=route({tap:true,clipboardContent:clip,picks:[0]});ok(opened.out.indexOf('已请求全屏打开「哔哩哔哩」')>=0 && opened.attempts[0][1]==='bilibili://video/BV1secret123','snapshot click dispatch: '+opened.out);
@@ -141,9 +144,10 @@ try {
     var qq=route({factTag:'QQ',activityIntentUri:'intent:#Intent;S.url='+encodeURIComponent(clip)+';end'});ok(/待点通知：命中/.test(qq.out),'QQ URI');
     var manual=route({picks:[0,1]});ok(/已切换为标准/.test(manual.out) && flag.isFile(),'mode switch in a native menu');
     var normal=route({factTag:'剪切板',clipboardContent:clip,floatChoice:'fullscreen'});ok(/命中.*已请求全屏/.test(normal.out) && normal.attempts.length===1,'standard float launch');
+    var small=route({factTag:'剪切板',clipboardContent:clip,floatChoice:'window'});ok(/命中.*已请求小窗/.test(small.out) && small.attempts.length===1 && small.attempts[0][2]==='window','standard small window');
     ok(/浮窗超时/.test(route({factTag:'剪切板',clipboardContent:clip,floatChoice:'timeout'}).out),'standard timeout');
     var switchBack=route({picks:[0,0]});ok(/已切换为兼容/.test(switchBack.out) && !flag.exists(),'switch back before custom settings');
     ok(notice.clickAction.length===2 && rule.hook.actionsOnDisabled[0]['@type']==='type.googleapis.com/RemovePPN' && notice.tag===rule.hook.actionsOnDisabled[0].tag,'notification click chain and disable cleanup');
     checkCatalogUpgrade();
-    print('PASS: exported enable and notification actions, routing and privacy, ordered links and per-link codes, per-profile queries, v5 migration, partial sync, reset and interrupted-write recovery.');
+    print('PASS: exported window lifecycle, standard and native routing, notification actions, privacy, ordered links and per-link codes, per-profile queries, v5 migration, partial sync, reset and interrupted-write recovery.');
 } finally {clean(temp);}
